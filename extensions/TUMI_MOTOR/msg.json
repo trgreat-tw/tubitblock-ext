@@ -1,0 +1,13 @@
+{
+  "TUMI_MOTOR_CATEGORY": "MOTOR",
+  "TUMI_MOTOR_RUN": "motor %1 speed %2",
+  "TUMI_MOTOR_ALLRUN": "all motor run M1 %1 M2 %2 M3 %3 M4 %4",
+  "TUMI_MOTOR_STOP": "all motor stop",
+  "TUMI_MOTOR_BRAKE": "all motor brake",
+  "TUMI_MOTOR_OFF": "all motor off",
+  "TUMI_MOTOR_M1": "M1",
+  "TUMI_MOTOR_M2": "M2",
+  "TUMI_MOTOR_M3": "M3",
+  "TUMI_MOTOR_M4": "M4",
+  "INIT_GUARD_TUMI_REQUIRED": "Place the \"TUMi initialization\" block under the \"when Arduino starts\" block."
+}

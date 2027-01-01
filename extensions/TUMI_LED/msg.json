@@ -1,0 +1,7 @@
+{
+  "TUMI_LED_CATEGORY": "LED",
+  "TUMI_LED_RGB": "LED color R %1 G %2 B %3",
+  "TUMI_LED_BRIGHTNESS": "LED brightness %1",
+  "TUMI_LED_OFF": "LED off",
+  "INIT_GUARD_TUMI_REQUIRED": "Place the \"TUMi initialization\" block under the \"when Arduino starts\" block."
+}

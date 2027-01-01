@@ -70,6 +70,13 @@ for (const id of sensors) {
     });
 }
 check('visible blocks and distinct palettes', () => { assert.equal(visible, 33); assert.equal(colours.size, 12); });
+const tumi = ['TUMI_SET', 'TUMI_MOTOR', 'TUMI_SERVOMOTOR', 'TUMI_LED'];
+check('TUMI device loads its four extensions in order', () => {
+    const boards = require('../devices/TUMI')(m => m.default);
+    const board = boards.find(b => b.deviceId === 'tumi_arduinoEsp32');
+    assert.equal(board.deviceExtensionsCompatible, 'arduinoEsp32');
+    assert.deepEqual(board.deviceExtensions, tumi.map(id => load(id, 'index.js').module.exports(m => m.default).extensionId));
+});
 let guarded = 0; let protectedOpcodes = 0;
 for (const id of fs.readdirSync(root)) {
     const file = path.join(root, id, 'generator.js'); if (!fs.existsSync(file)) continue;
@@ -78,6 +85,31 @@ for (const id of fs.readdirSync(root)) {
     guarded++;
     check(id + ' generator and JSON syntax', () => {
         new vm.Script(source); load(id, 'translations.js'); JSON.parse(fs.readFileSync(path.join(root, id, 'msg.json')));
+        if (tumi.includes(id)) {
+            // TUMI shares one board rule. Exercise each visible block with and without setup.
+            const xml = load(id, 'toolbox.js').exports();
+            const types = Array.from(xml.matchAll(/<block\s+type="([^"]+)"/g), m => m[1]);
+            assert(types.length > 0);
+            for (const type of types) {
+                const s = scene('tumi', {operation: type});
+                s.init.type = 'tumi_set';
+                const B = host(id, s);
+                const init = B.Arduino.init;
+                load(id, 'generator.js').exports(B);
+                assert.equal(B.Arduino.init, init);
+                const block = type === 'tumi_set' ? s.init : s.read;
+                B.Arduino[type].call(block, block);
+                assert.equal(B.Arduino.setups_.TUMI_SET, 'tumi.init();');
+                assert.equal(B.Arduino.definitions_.tumi_set, 'TuMiCore tumi;');
+                assert.match(B.Msg.INIT_GUARD_TUMI_REQUIRED, /TUMi 初始化/);
+                if (type !== 'tumi_set') {
+                    s.init.disabled = true;
+                    throws(() => B.Arduino[type].call(block, block), 'missing');
+                }
+            }
+            protectedOpcodes += types.length;
+            return;
+        }
         const match = source.match(/const __tubitInitRules\s*=\s*([\s\S]*?);\s*Object\.keys\(__tubitInitRules\)/);
         assert(match); protectedOpcodes += Object.keys(JSON.parse(match[1])).length;
         const s = scene('kitButton'); const B = host(id, s); const initialized = B.Arduino.init;
@@ -85,7 +117,7 @@ for (const id of fs.readdirSync(root)) {
         assert.equal(B.Msg.INIT_GUARD_TUBIT_REQUIRED, '請在Arduino啟動的積木底下放置"TUBIT初始化"積木');
     });
 }
-check('complete guard scope, including new note', () => { assert.equal(guarded, 66); assert.equal(protectedOpcodes, 462); });
+check('complete guard scope, including TUMI', () => { assert.equal(guarded, 70); assert.equal(protectedOpcodes, 473); });
 check('RGB and encoder final mappings', () => {
     const s = scene('kitRGB'); Object.assign(s.init.fields, {RED: '23', GREEN: '15', BLUE: '12', MODE: 'false'});
     const B = host('kitRGB', s); B.Arduino.kitRGB_begin.call(s.init, s.init);

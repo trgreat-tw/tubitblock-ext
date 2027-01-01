@@ -1,0 +1,10 @@
+{
+  "TUMI_SERVOMOTOR_CATEGORY": "SERVOMOTOR",
+  "TUMI_SERVOMOTOR_RUN": "servo motor %1 to %2 deg",
+  "TUMI_SERVOMOTOR_MS": "servo motor %1 PWM pulse %2 ms",
+  "TUMI_SERVOMOTOR_S1": "1",
+  "TUMI_SERVOMOTOR_S2": "2",
+  "TUMI_SERVOMOTOR_S3": "3",
+  "TUMI_SERVOMOTOR_S4": "4",
+  "INIT_GUARD_TUMI_REQUIRED": "Place the \"TUMi initialization\" block under the \"when Arduino starts\" block."
+}

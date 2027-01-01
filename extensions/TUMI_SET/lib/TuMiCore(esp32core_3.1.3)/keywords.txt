@@ -1,0 +1,47 @@
+#######################################
+# Syntax Coloring Map For TuMiCore
+#######################################
+
+#######################################
+# Datatypes (KEYWORD1)
+#######################################
+TuMiCore	KEYWORD1
+MotorNum	KEYWORD1
+ServoNum	KEYWORD1
+
+#######################################
+# Methods and Functions (KEYWORD2)
+#######################################
+init	KEYWORD2
+setServoPulseMs	KEYWORD2
+setServoAngle	KEYWORD2
+setMotorPwm	KEYWORD2
+setMotorsPwm	KEYWORD2
+stopAllMotors	KEYWORD2
+offAllMotors	KEYWORD2
+brakeAllMotors	KEYWORD2
+offMotor	KEYWORD2
+brakeMotor	KEYWORD2
+setLed	KEYWORD2
+setLedColor	KEYWORD2
+setLedBrightness	KEYWORD2
+ledOff	KEYWORD2
+getMaxVelocity	KEYWORD2
+averageSpeed	KEYWORD2
+toPolar	KEYWORD2
+toCartesian	KEYWORD2
+
+#######################################
+# Constants and Macros (LITERAL1)
+#######################################
+SERVOMIN	LITERAL1
+SERVOMAX	LITERAL1
+TUMI_LED_PIN	LITERAL1
+M1	LITERAL1
+M2	LITERAL1
+M3	LITERAL1
+M4	LITERAL1
+S1	LITERAL1
+S2	LITERAL1
+S3	LITERAL1
+S4	LITERAL1

@@ -7,7 +7,7 @@ const tubitv2 = formatMessage => ({
     }),
     extensionId: 'tubitv2',
 
-    version: '2.0.0',//版本
+    version: '2.0.1',//版本
     supportDevice: [ 'arduinoEsp32'],//支援板子
     author: 'HONG TU 鴻兔科技',//作者
     iconURL: `assets/TUBITV2.jpg`,

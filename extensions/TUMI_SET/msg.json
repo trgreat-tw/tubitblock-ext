@@ -1,0 +1,5 @@
+{
+  "TUMI_SET_CATEGORY": "TU:Mi",
+  "TUMI_SET": "TUMi SET",
+  "INIT_GUARD_TUMI_REQUIRED": "Place the \"TUMi initialization\" block under the \"when Arduino starts\" block."
+}
